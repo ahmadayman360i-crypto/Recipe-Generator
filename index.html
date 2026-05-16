@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--bootstrap style-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!--bootstrap icons-->
+    <!-- Updated Bootstrap Icons CDN (v1.13.0+) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!--font awsome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!--my style css-->
+    <link rel="stylesheet" href="./css/style.css">
+    <title>What's for dinner?</title>
+</head>
+
+<body class="bg">
+    <!--Nav bar-->
+    <nav class="navbar bg-body-tertiary ">
+        <div class="container ">
+            <div class="d-flex flex-nowrap nav-left gap-3">
+                <div class="d-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-fork-knife" viewBox="0 0 16 16">
+                        <path
+                            d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />
+                    </svg>
+                </div>
+                <div class="column">
+                    <h1>What's For Dinner</h1>
+                    <p class="text-muted">Your daily meal inspiration</p>
+                </div>
+            </div>
+            <div class=" nav-right gap-3">
+                <i class="bi bi-bookmark-fill "></i>
+                <i class="bi bi-clock-history"></i>
+                <i class="bi bi-gear-fill"></i>
+                <div class="img overview-hidden ">
+                    <img src="./images/avatar-4 (1).jpg" alt="profile" class="w-100">
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!--================== APP Body ===========================-->
+    <div class="app-body container mt-5 ">
+        <div class="row bg-white rounded-4 overflow-hidden ">
+            <div class="left-body col-5 p-0 position-relative d-flex justify-content-center">
+                <div class="img p-0">
+                    <!---- img -->
+                    <img id="recipe_img"src="" alt="" class="w-100 h-100">
+                </div>
+                <!--review badge-->
+                <div
+                    class="review-badge rounded-pill bg-white p-2 d-flex justify-content-center position-absolute gap-1">
+                    <i class="bi bi-star-fill text-warning "></i><span id="rating"></span>
+                    <spam class="text-muted">(<span class="text-muted" id="reviews"></span> reviews )</spam>
+                </div>
+                <!--statistics-->
+                <div class="statistics bg-white position-absolute bottom-0 my-4 d-flex gap-3 rounded-4 px-4">
+                    <!--preparation time-->
+                    <div class="column text-center p-2">
+                        <i class="bi bi-clock-fill fs-3"></i>
+                        <p class="text-muted">Prep Time</p>
+                        <span id="prepTime"></span>
+                    </div>
+                    <!--cook time-->
+                    <div class="column text-center p-2">
+                        <i class="bi bi-egg-fried fs-3"></i>
+                        <p class="text-muted">Cook Time</p>
+                        <span id="cookTime"></span>
+                    </div>
+                    <!--servings-->
+
+                    <div class="column text-center p-2">
+                        <i class="bi bi-people-fill fs-3"></i>
+                        <p class="text-muted">Servings</p>
+                        <span id="servings"></span>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="right-body col-7">
+                <!--badges-->
+                <div class="p-2 badges d-flex gap-2">
+    <span id="easy-badge" class="d-none badge rounded-pill ">Easy</span>
+    <span id="intermediate-badge" class="d-none badge rounded-pill ">Intermediate</span>
+    <span id="asian-badge" class="d-none badge rounded-pill ">Asian</span>
+    <span id="seafood-badge" class="d-none badge rounded-pill ">Seafood</span>
+</div>
+                <!--headings-->
+                <div class="headings container d-flex justify-content-between">
+                    <div class="left-heading">
+                        <h1 id="recipe-title"></h1>
+                        <p id="description">Garlicky shrimp in white wine butter sauce</p>
+                    </div>
+                    <div class="right-headings ">
+                        <i class="bi bi-bookmark-fill"></i>
+                        <i class="bi bi-share-fill"></i>
+                    </div>
+                </div>
+                <!--nav and tabs-->
+                <div class=" data container position-relative m-auto text-center p-3">
+                    <ul class="nav nav-pills mb-3 d-flex justify-content-center" id="pills-tab" role="tablist">
+                        <!--  1-Ingredients  -->
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="pills-Ingredients-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home"
+                                aria-selected="true"><i class="bi bi-list-check"></i> Ingredients</button>
+                        </li>
+                        <!--  2-Instuctions  -->
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile"
+                                aria-selected="false"><i class="bi bi-book-fill"></i> Instuctions</button>
+                        </li>
+                        <!--  3-Nutrition  -->
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-nutrition-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-nutrition" type="button" role="tab"
+                                aria-controls="pills-nutrition" aria-selected="false">
+                                <i class="bi bi-pie-chart-fill me-2"></i> Nutrition
+                            </button>
+                        </li>
+                        <!--  4-Chef's Tips Button -->
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-chefs-tips-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-chefs-tips" type="button" role="tab"
+                                aria-controls="pills-chefs-tips" aria-selected="false">
+                                <i class="bi bi-lightbulb-fill"></i> Chef's Tips
+                            </button>
+                        </li>
+                        <hr>
+                    </ul>
+                    <!--- Taps -->
+                    <div class="tab-content" id="pills-tabContent">
+                        <!--  1-Ingredients Tap Content -->
+                        <div class="tab-pane fade show active fixed-section" id="pills-home" role="tabpanel"
+                            aria-labelledby="pills-Ingredients-tab" tabindex="0">
+                            <!-- Ingredients content-->
+                            <div id="Ingredients"class="recipe-container p-4">
+                                
+                            </div>
+                        </div>
+                        <!--  2-Instructions Tap Content -->
+                        <div class="tab-pane fade fixed-section" id="pills-profile" role="tabpanel"
+                            aria-labelledby="pills-profile-tab" tabindex="0">
+                            <div id="instructions"class=" container my-5">
+                                <!-- Step 1 -->
+                                
+
+                            </div>
+                        </div>
+                        <!--  3-Nutrition Tap Content -->
+                        <div class="tab-pane fade fixed-section" id="pills-nutrition" role="tabpanel"
+                            aria-labelledby="pills-nutrition-tab" tabindex="0">
+                            <div class="row row-cols-2 g-3 p-3" id="nutrition">
+                                
+                            </div>
+
+                        </div>
+                        <!-- 4-Chef's Tips Tab Content -->
+                        <div class="tab-pane fade fixed-section" id="pills-chefs-tips" role="tabpanel"
+                            aria-labelledby="pills-chefs-tips-tab" tabindex="0">
+                            <div id="chefTips" class="p-3">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <button id="tryBtn" type="button" class="btn btn-warning mb-3 fs-3 "><i class="bi bi-arrow-clockwise"></i>Try
+                    another
+                    recipe</button>
+            </div>
+        </div>
+
+
+        <!--js bootstrap-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+        <!--my js-->
+        <script src="./js/main.js"></script>
+</body>
+
+</html>
